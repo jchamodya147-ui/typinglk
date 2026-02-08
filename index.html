@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TypingLk | Fast & Accurate Typing Services in Sri Lanka</title>
+    <meta name="description" content="Professional typing services in Sri Lanka. Fast, accurate, and affordable document typing, assignment typing, and form filling.">
+    <meta name="keywords" content="typing service sri lanka, document typing, assignment typing, sinhala typing, pdf to word, online forms">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind Config for Custom Colors/Fonts -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        sinhala: ['"Noto Sans Sinhala"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            light: '#e0f2fe', // sky-100
+                            DEFAULT: '#0ea5e9', // sky-500
+                            dark: '#0284c7', // sky-600
+                            accent: '#06b6d4', // cyan-500
+                        }
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                        'float': 'float 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0ea5e9;
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0284c7;
+        }
+
+        /* Smooth Scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Loader Styles */
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: white;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease;
+        }
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #e0f2fe;
+            border-top: 5px solid #0ea5e9;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Reveal on Scroll Class */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-700 bg-slate-50 antialiased overflow-x-hidden">
+
+    <!-- Loading Animation -->
+    <div id="loader">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-white/80 backdrop-blur-md border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <div class="w-10 h-10 bg-brand rounded-lg flex items-center justify-center text-white text-xl font-bold shadow-lg shadow-brand/30">
+                        <i class="fa-solid fa-keyboard"></i>
+                    </div>
+                    <span class="font-bold text-2xl text-gray-800 tracking-tight">Typing<span class="text-brand">Lk</span></span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-gray-600 hover:text-brand font-medium transition-colors">Home</a>
+                    <a href="#services" class="text-gray-600 hover:text-brand font-medium transition-colors">Services</a>
+                    <a href="#why-us" class="text-gray-600 hover:text-brand font-medium transition-colors">Why Us</a>
+                    <a href="#contact" class="px-6 py-2.5 bg-brand text-white rounded-full font-medium hover:bg-brand-dark transition-all shadow-lg shadow-brand/30 hover:shadow-brand/50 transform hover:-translate-y-0.5">
+                        Contact Us
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-brand focus:outline-none p-2">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full shadow-xl">
+            <div class="px-4 pt-2 pb-6 space-y-1">
+                <a href="#home" class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-brand hover:bg-brand-light transition-colors">Home</a>
+                <a href="#services" class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-brand hover:bg-brand-light transition-colors">Services</a>
+                <a href="#why-us" class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-brand hover:bg-brand-light transition-colors">Why Choose Us</a>
+                <a href="#contact" class="block px-3 py-3 rounded-md text-base font-medium text-brand font-bold hover:bg-brand-light transition-colors">Contact Us</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+        <!-- Background Elements -->
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-brand/10 blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-cyan-400/10 blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto">
+                <div class="inline-block mb-4 px-4 py-1.5 rounded-full bg-brand-light text-brand-dark text-sm font-semibold tracking-wide uppercase animate-fade-in-up">
+                    Professional Typing Services
+                </div>
+                <h1 class="text-4xl md:text-6xl font-bold text-gray-900 mb-6 leading-tight animate-fade-in-up" style="animation-delay: 0.1s;">
+                    Fast & Accurate <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand to-cyan-500">Typing in Sri Lanka</span>
+                </h1>
+                <p class="text-lg md:text-xl text-gray-600 mb-10 font-sinhala animate-fade-in-up" style="animation-delay: 0.2s;">
+                    We provide professional typing services for documents, assignments, letters, and online forms. 
+                    <span class="block mt-2 text-gray-500">ඔබගේ ලේඛන කටයුතු අප විශ්වාසවන්තව සිදු කරමු.</span>
+                </p>
+                
+                <div class="flex flex-col sm:flex-row justify-center gap-4 animate-fade-in-up" style="animation-delay: 0.3s;">
+                    <a href="https://wa.me/94720422591" target="_blank" class="group relative px-8 py-4 bg-green-500 text-white rounded-full font-semibold shadow-lg shadow-green-500/30 hover:shadow-green-500/50 transition-all transform hover:-translate-y-1 overflow-hidden">
+                        <span class="relative z-10 flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-xl"></i> Chat on WhatsApp
+                        </span>
+                        <div class="absolute inset-0 bg-green-600 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300"></div>
+                    </a>
+                    <a href="https://web.facebook.com/profile.php?id=61587296079869" target="_blank" class="group px-8 py-4 bg-blue-600 text-white rounded-full font-semibold shadow-lg shadow-blue-600/30 hover:shadow-blue-600/50 transition-all transform hover:-translate-y-1 flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-facebook-f text-xl"></i> Visit Facebook
+                    </a>
+                </div>
+            </div>
+
+            <!-- Hero Image/Illustration -->
+            <div class="mt-16 relative max-w-4xl mx-auto animate-fade-in-up" style="animation-delay: 0.5s;">
+                <div class="bg-white rounded-2xl shadow-2xl shadow-brand/20 p-2 md:p-4 border border-gray-100 transform rotate-1 hover:rotate-0 transition-transform duration-500">
+                    <div class="bg-gray-50 rounded-xl p-6 md:p-10 border-2 border-dashed border-gray-200 text-center">
+                        <i class="fa-solid fa-file-lines text-6xl text-brand/20 mb-4"></i>
+                        <div class="flex justify-center gap-2 mb-4">
+                            <div class="h-2 w-12 bg-brand/20 rounded-full animate-pulse"></div>
+                            <div class="h-2 w-24 bg-brand/40 rounded-full animate-pulse" style="animation-delay: 0.2s"></div>
+                            <div class="h-2 w-16 bg-brand/20 rounded-full animate-pulse" style="animation-delay: 0.4s"></div>
+                        </div>
+                        <p class="text-gray-400 font-mono text-sm">Your documents, perfectly typed.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Our Services</h2>
+                <div class="w-20 h-1 bg-brand mx-auto rounded-full"></div>
+                <p class="mt-4 text-gray-600 max-w-2xl mx-auto">We offer a wide range of typing solutions tailored to your needs.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service Card 1 -->
+                <div class="group bg-slate-50 rounded-2xl p-8 hover:bg-white hover:shadow-xl hover:shadow-brand/10 transition-all duration-300 border border-gray-100 reveal">
+                    <div class="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center text-brand text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-file-word"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Document Typing</h3>
+                    <p class="text-gray-600 leading-relaxed">Professional typing for official documents, letters, and reports with perfect formatting.</p>
+                </div>
+
+                <!-- Service Card 2 -->
+                <div class="group bg-slate-50 rounded-2xl p-8 hover:bg-white hover:shadow-xl hover:shadow-brand/10 transition-all duration-300 border border-gray-100 reveal">
+                    <div class="w-14 h-14 bg-purple-100 rounded-xl flex items-center justify-center text-purple-600 text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Assignment Typing</h3>
+                    <p class="text-gray-600 leading-relaxed">Accurate typing for student assignments, projects, and academic papers.</p>
+                </div>
+
+                <!-- Service Card 3 -->
+                <div class="group bg-slate-50 rounded-2xl p-8 hover:bg-white hover:shadow-xl hover:shadow-brand/10 transition-all duration-300 border border-gray-100 reveal">
+                    <div class="w-14 h-14 bg-red-100 rounded-xl flex items-center justify-center text-red-500 text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-file-pdf"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">PDF to Word</h3>
+                    <p class="text-gray-600 leading-relaxed">Convert scanned PDFs or images into editable Word documents accurately.</p>
+                </div>
+
+                <!-- Service Card 4 -->
+                <div class="group bg-slate-50 rounded-2xl p-8 hover:bg-white hover:shadow-xl hover:shadow-brand/10 transition-all duration-300 border border-gray-100 reveal">
+                    <div class="w-14 h-14 bg-green-100 rounded-xl flex items-center justify-center text-green-600 text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-laptop-file"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Online Form Filling</h3>
+                    <p class="text-gray-600 leading-relaxed">Assistance with filling government forms, applications, and online registrations.</p>
+                </div>
+
+                <!-- Service Card 5 -->
+                <div class="group bg-slate-50 rounded-2xl p-8 hover:bg-white hover:shadow-xl hover:shadow-brand/10 transition-all duration-300 border border-gray-100 reveal">
+                    <div class="w-14 h-14 bg-yellow-100 rounded-xl flex items-center justify-center text-yellow-600 text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-language"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Sinhala & English</h3>
+                    <p class="text-gray-600 leading-relaxed font-sinhala">සිංහල හා ඉංග්‍රීසි භාෂා දෙකෙන්ම ටයිප් කිරීමේ සේවාව.</p>
+                </div>
+
+                <!-- Service Card 6 -->
+                <div class="group bg-slate-50 rounded-2xl p-8 hover:bg-white hover:shadow-xl hover:shadow-brand/10 transition-all duration-300 border border-gray-100 reveal">
+                    <div class="w-14 h-14 bg-indigo-100 rounded-xl flex items-center justify-center text-indigo-600 text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Urgent Delivery</h3>
+                    <p class="text-gray-600 leading-relaxed">Fast-track services available for urgent documents with quick turnaround.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section id="why-us" class="py-20 bg-slate-50 relative overflow-hidden">
+        <!-- Decorative blobs -->
+        <div class="absolute top-1/2 left-0 w-64 h-64 bg-brand/5 rounded-full blur-3xl -translate-y-1/2"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Why Choose TypingLk?</h2>
+                <div class="w-20 h-1 bg-brand mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Feature 1 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm hover:shadow-md transition-shadow text-center reveal">
+                    <div class="w-16 h-16 mx-auto bg-brand/10 rounded-full flex items-center justify-center text-brand text-2xl mb-4 animate-float">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">Fast Delivery</h3>
+                    <p class="text-sm text-gray-600">Quick turnaround times to meet your deadlines.</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm hover:shadow-md transition-shadow text-center reveal">
+                    <div class="w-16 h-16 mx-auto bg-green-100 rounded-full flex items-center justify-center text-green-600 text-2xl mb-4 animate-float" style="animation-delay: 0.5s">
+                        <i class="fa-solid fa-tags"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">Affordable Prices</h3>
+                    <p class="text-sm text-gray-600">Competitive rates without compromising quality.</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm hover:shadow-md transition-shadow text-center reveal">
+                    <div class="w-16 h-16 mx-auto bg-purple-100 rounded-full flex items-center justify-center text-purple-600 text-2xl mb-4 animate-float" style="animation-delay: 1s">
+                        <i class="fa-solid fa-check-double"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">Accurate Typing</h3>
+                    <p class="text-sm text-gray-600">Double-checked documents for 100% accuracy.</p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm hover:shadow-md transition-shadow text-center reveal">
+                    <div class="w-16 h-16 mx-auto bg-orange-100 rounded-full flex items-center justify-center text-orange-600 text-2xl mb-4 animate-float" style="animation-delay: 1.5s">
+                        <i class="fa-solid fa-headset"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">Friendly Support</h3>
+                    <p class="text-sm text-gray-600">Always here to help you with your requirements.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gradient-to-br from-brand-light to-white rounded-3xl shadow-xl overflow-hidden border border-brand/10 reveal">
+                <div class="grid grid-cols-1 md:grid-cols-2">
+                    <div class="p-10 md:p-12 flex flex-col justify-center">
+                        <h2 class="text-3xl font-bold text-gray-900 mb-4">Get In Touch</h2>
+                        <p class="text-gray-600 mb-8">Ready to get your documents typed? Contact us now for a quick quote or to place an order.</p>
+                        
+                        <div class="space-y-4">
+                            <a href="https://wa.me/94720422591" target="_blank" class="flex items-center p-4 bg-white rounded-xl shadow-sm hover:shadow-md transition-all border border-gray-100 group">
+                                <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center text-green-500 text-xl mr-4 group-hover:scale-110 transition-transform">
+                                    <i class="fa-brands fa-whatsapp"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-500">WhatsApp</p>
+                                    <p class="text-lg font-bold text-gray-900">+94 72 042 2591</p>
+                                </div>
+                            </a>
+
+                            <a href="https://web.facebook.com/profile.php?id=61587296079869" target="_blank" class="flex items-center p-4 bg-white rounded-xl shadow-sm hover:shadow-md transition-all border border-gray-100 group">
+                                <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 text-xl mr-4 group-hover:scale-110 transition-transform">
+                                    <i class="fa-brands fa-facebook-f"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-500">Facebook Page</p>
+                                    <p class="text-lg font-bold text-gray-900">TypingLk Official</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="relative bg-brand p-10 md:p-12 text-white flex flex-col justify-center items-center text-center overflow-hidden">
+                        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+                        <div class="relative z-10">
+                            <i class="fa-solid fa-paper-plane text-6xl mb-6 opacity-90"></i>
+                            <h3 class="text-2xl font-bold mb-2">Send us your files</h3>
+                            <p class="text-brand-light mb-6">We accept photos, PDFs, and handwritten notes.</p>
+                            <a href="https://wa.me/94720422591" class="inline-block px-8 py-3 bg-white text-brand font-bold rounded-full hover:bg-gray-100 transition-colors shadow-lg">
+                                Start Chat Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 py-12 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0 text-center md:text-left">
+                    <div class="flex items-center justify-center md:justify-start gap-2 mb-2">
+                        <i class="fa-solid fa-keyboard text-brand text-xl"></i>
+                        <span class="text-2xl font-bold text-white">Typing<span class="text-brand">Lk</span></span>
+                    </div>
+                    <p class="text-sm text-gray-500">Professional Typing Services in Sri Lanka</p>
+                </div>
+                
+                <div class="flex space-x-6 mb-6 md:mb-0">
+                    <a href="https://wa.me/94720422591" class="text-gray-400 hover:text-green-500 transition-colors text-xl"><i class="fa-brands fa-whatsapp"></i></a>
+                    <a href="https://web.facebook.com/profile.php?id=61587296079869" class="text-gray-400 hover:text-blue-500 transition-colors text-xl"><i class="fa-brands fa-facebook"></i></a>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-sm text-gray-500">
+                &copy; 2024 TypingLk. All rights reserved. Designed for Sri Lanka.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/94720422591" target="_blank" class="fixed bottom-6 right-6 z-50 group">
+        <div class="absolute inset-0 bg-green-500 rounded-full animate-ping opacity-75"></div>
+        <div class="relative w-14 h-14 bg-green-500 rounded-full flex items-center justify-center text-white text-2xl shadow-lg shadow-green-500/40 hover:scale-110 transition-transform duration-300">
+            <i class="fa-brands fa-whatsapp"></i>
+        </div>
+        <div class="absolute right-full mr-3 top-1/2 -translate-y-1/2 bg-gray-900 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
+            Chat on WhatsApp
+        </div>
+    </a>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="fixed bottom-6 left-6 z-50 w-12 h-12 bg-brand text-white rounded-full shadow-lg flex items-center justify-center transform translate-y-20 opacity-0 transition-all duration-300 hover:bg-brand-dark">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Loading Screen
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+            loader.style.opacity = '0';
+            setTimeout(() => {
+                loader.style.display = 'none';
+            }, 500);
+        });
+
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        menu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Sticky Navbar Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-md');
+                navbar.classList.replace('bg-white/80', 'bg-white/95');
+            } else {
+                navbar.classList.remove('shadow-md');
+                navbar.classList.replace('bg-white/95', 'bg-white/80');
+            }
+        });
+
+        // Scroll Reveal Animation
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealOnScroll = () => {
+            const windowHeight = window.innerHeight;
+            const elementVisible = 150;
+
+            revealElements.forEach((reveal) => {
+                const elementTop = reveal.getBoundingClientRect().top;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveal.classList.add('active');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', revealOnScroll);
+        // Trigger once on load
+        revealOnScroll();
+
+        // Back to Top Button Visibility
+        const backToTopBtn = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                backToTopBtn.classList.remove('translate-y-20', 'opacity-0');
+            } else {
+                backToTopBtn.classList.add('translate-y-20', 'opacity-0');
+            }
+        });
+    </script>
+</body>
+</html>
